@@ -165,13 +165,12 @@ public abstract class GenericPackagerBlockEntityMixin extends SmartBlockEntity i
             return;
 
         for (GenericStack stack : after.get()) {
-            before.add(stack.withAmount(-stack.amount()));
-        }
+            int arrived = stack.amount() - before.getCountOf(stack.key());
+            if (arrived <= 0)
+                continue;
 
-        for (GenericPromiseQueue queue : promiseQueues) {
-            for (GenericStack stack : before.get()) {
-                if (stack.amount() < 0)
-                    queue.stackEnteredSystem(stack.withAmount(-stack.amount()));
+            for (GenericPromiseQueue queue : promiseQueues) {
+                queue.stackEnteredSystem(stack.withAmount(arrived));
             }
         }
     }
